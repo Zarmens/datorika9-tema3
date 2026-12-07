@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Lapseņu ķērājs</h1>
-<p id="noteikumi">Noķer lapsenes ne vairāk kā 4 gājienos!</p>
+<p id="noteikumi">Noķer lapsenes ne vairāk kā 4 gājienos! Ja atrodi pirmajā gājienā, tad tu iegūsti 45 punktus, 2. gājienā 35 punktus, 3. gājienā 25 punktus un 4. gājienos 15 punktus.</p>
 <div class="panelis">
   <label for="vards">Lapseņu ķērājs</label>
   <input id="vards" value="Ķērājs">
@@ -68,19 +68,21 @@ function izveleties(vieta) {
 
   // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
 
+  apmekletas.push(vieta);
+
   let zina = "";
 
   // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;;
+    zina = "UZVARA! " + speletajs + " atrada lapsenes vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Neatradi lapsenes pietiekami ātri, " + speletajs + "! Gājieni beigušies.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit lapseņu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
   }
 
   document.getElementById("atbilde").textContent = zina;
